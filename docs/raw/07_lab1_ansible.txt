@@ -1,0 +1,23 @@
+$ ansible-playbook lab1/playbook.yml -e target=workers
+
+TASK [Install Docker, Docker Compose and git] **********************************
+changed: [iac-k8s-worker-1]
+
+TASK [Docker Hub mirror (registry-1.docker.io недоступен из РФ)] ***************
+ok: [iac-k8s-worker-1]
+
+TASK [Restart Docker after config change] **************************************
+skipping: [iac-k8s-worker-1]
+
+TASK [Docker is running] *******************************************************
+ok: [iac-k8s-worker-1]
+
+TASK [Get the app from git] ****************************************************
+changed: [iac-k8s-worker-1]
+
+TASK [Start containers] ********************************************************
+changed: [iac-k8s-worker-1]
+
+PLAY RECAP *********************************************************************
+iac-k8s-worker-1           : ok=6    changed=3    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+

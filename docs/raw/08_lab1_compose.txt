@@ -1,0 +1,10 @@
+$ ssh ubuntu@153.51.187.190 'cd /opt/lab1-src/lab1 && docker compose ps'
+NAME              IMAGE                STATUS         PORTS
+lab1-backend-1    lab1-backend         Up 9 seconds   
+lab1-db-1         postgres:16-alpine   Up 9 seconds   5432/tcp
+lab1-frontend-1   lab1-frontend        Up 8 seconds   0.0.0.0:8081->80/tcp, [::]:8081->80/tcp
+
+$ curl http://153.51.187.190:8081/api/visit
+{"visits":1}
+
+{"visits":2}
