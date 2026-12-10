@@ -1,9 +1,9 @@
 terraform {
   required_version = ">= 1.5"
   required_providers {
-    vkcs = {
-      source  = "vk-cs/vkcs"
-      version = "~> 0.18"
+    yandex = {
+      source  = "yandex-cloud/yandex"
+      version = "~> 0.170"
     }
     local = {
       source  = "hashicorp/local"
@@ -12,10 +12,9 @@ terraform {
   }
 }
 
-# Логин, пароль и project_id сервисного аккаунта берутся из переменных окружения
-# (VKCS_USERNAME, VKCS_PASSWORD, VKCS_PROJECT_ID), в репозиторий не попадают.
-provider "vkcs" {
-  user_domain_name = "service-users"
-  region           = "RegionOne"
-  auth_url         = "https://infra.mail.ru:35357/v3/"
+# Ключ сервисного аккаунта лежит вне репозитория
+provider "yandex" {
+  service_account_key_file = pathexpand(var.sa_key_file)
+  folder_id                = var.folder_id
+  zone                     = var.zone
 }

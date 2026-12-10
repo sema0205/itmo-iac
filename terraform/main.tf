@@ -1,49 +1,48 @@
-data "vkcs_compute_flavor" "node" {
-  name = var.flavor
-}
-
-data "vkcs_images_image" "ubuntu" {
-  visibility  = "public"
-  default     = true
-  most_recent = true
-  properties = {
-    mcs_os_distro  = "ubuntu"
-    mcs_os_version = "22.04"
-  }
-}
-
-data "vkcs_networking_network" "public" {
-  name = var.network_name
-  sdn  = "sprut"
+data "yandex_compute_image" "ubuntu" {
+  family = "ubuntu-2204-lts"
 }
 
 locals {
   nodes = merge(
-    { "k8s-cp" = "control_plane" },
-    { for i in range(var.workers) : "k8s-worker-${i + 1}" => "workers" }
+    { "iac-k8s-cp" = "control_plane" },
+    { for i in range(var.workers) : "iac-k8s-worker-${i + 1}" => "workers" }
   )
 }
 
-resource "vkcs_compute_instance" "node" {
+resource "yandex_compute_instance" "node" {
   for_each = local.nodes
 
-  name               = each.key
-  flavor_id          = data.vkcs_compute_flavor.node.id
-  key_pair           = vkcs_compute_keypair.iac.name
-  security_group_ids = [vkcs_networking_secgroup.k8s.id]
-  availability_zone  = "MS1"
+  name        = each.key
+  hostname    = each.key
+  platform_id = "standard-v3"
 
-  block_device {
-    uuid                  = data.vkcs_images_image.ubuntu.id
-    source_type           = "image"
-    destination_type      = "volume"
-    volume_size           = var.disk_size
-    boot_index            = 0
-    delete_on_termination = true
+  resources {
+    cores         = var.cores
+    memory        = var.memory
+    core_fraction = var.core_fraction
   }
 
-  network {
-    uuid = data.vkcs_networking_network.public.id
+  boot_disk {
+    initialize_params {
+      image_id = data.yandex_compute_image.ubuntu.id
+      size     = var.disk_size
+      type     = "network-hdd"
+    }
+  }
+
+  network_interface {
+    subnet_id          = yandex_vpc_subnet.iac.id
+    nat                = true
+    security_group_ids = [yandex_vpc_security_group.k8s.id]
+  }
+
+  # Прерываемые ВМ в несколько раз дешевле, для учебного стенда хватает
+  scheduling_policy {
+    preemptible = true
+  }
+
+  metadata = {
+    ssh-keys = "ubuntu:${file(pathexpand(var.ssh_public_key))}"
   }
 }
 
@@ -51,11 +50,14 @@ resource "vkcs_compute_instance" "node" {
 resource "local_file" "inventory" {
   filename = "${path.module}/../ansible/inventory.ini"
   content = templatefile("${path.module}/inventory.tftpl", {
-    nodes = { for name, vm in vkcs_compute_instance.node : name => { ip = vm.access_ip_v4, group = local.nodes[name] } }
+    nodes = { for name, vm in yandex_compute_instance.node : name => {
+      ip    = vm.network_interface[0].nat_ip_address
+      group = local.nodes[name]
+    } }
     users = var.users
   })
 }
 
 output "nodes" {
-  value = { for name, vm in vkcs_compute_instance.node : name => vm.access_ip_v4 }
+  value = { for name, vm in yandex_compute_instance.node : name => vm.network_interface[0].nat_ip_address }
 }

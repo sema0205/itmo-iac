@@ -1,13 +1,41 @@
-variable "flavor" {
-  description = "Шаблон ВМ (vCPU и RAM)"
+variable "sa_key_file" {
+  description = "JSON-ключ сервисного аккаунта Yandex Cloud"
   type        = string
-  default     = "STD3-2-4"
+  default     = "~/.config/yandex-cloud/key.json"
+}
+
+variable "folder_id" {
+  description = "Каталог Yandex Cloud"
+  type        = string
+}
+
+variable "zone" {
+  type    = string
+  default = "ru-central1-d"
+}
+
+variable "cores" {
+  description = "vCPU на ноду"
+  type        = number
+  default     = 2
+}
+
+variable "memory" {
+  description = "RAM на ноду, ГБ"
+  type        = number
+  default     = 4
+}
+
+variable "core_fraction" {
+  description = "Гарантированная доля vCPU, %"
+  type        = number
+  default     = 50
 }
 
 variable "disk_size" {
-  description = "Размер диска ВМ, ГБ"
+  description = "Размер диска, ГБ"
   type        = number
-  default     = 20
+  default     = 15
 }
 
 variable "workers" {
@@ -16,16 +44,10 @@ variable "workers" {
   default     = 1
 }
 
-variable "network_name" {
-  description = "Сеть с публичными адресами"
-  type        = string
-  default     = "internet"
-}
-
 variable "ssh_public_key" {
   description = "Путь к публичному SSH-ключу"
   type        = string
-  default     = "~/.ssh/itmo_iac.pub"
+  default     = "~/.ssh/itmo_iac_rsa.pub"
 }
 
 variable "users" {

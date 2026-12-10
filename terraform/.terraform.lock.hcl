@@ -9,10 +9,10 @@ provider "registry.terraform.io/hashicorp/local" {
   ]
 }
 
-provider "registry.terraform.io/vk-cs/vkcs" {
-  version     = "0.19.0"
-  constraints = "~> 0.18"
+provider "registry.terraform.io/yandex-cloud/yandex" {
+  version     = "0.262.0"
+  constraints = "~> 0.170"
   hashes = [
-    "h1:jdwcY2Z5SXDtRyo/L7Dz9I/rpVqrUtrQk5EHvEaICB0=",
+    "h1:/rOzzNdSard6liEyOHsVeL8lsgKFsMfi+Om/hgK8GPU=",
   ]
 }

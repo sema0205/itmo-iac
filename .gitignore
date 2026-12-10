@@ -4,3 +4,6 @@
 ansible/kubeconfig
 *.retry
 .env
+terraform/terraform.tfvars
+terraform/tfplan
+ansible/inventory.ini

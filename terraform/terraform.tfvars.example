@@ -1,0 +1,2 @@
+folder_id   = "<id каталога Yandex Cloud>"
+sa_key_file = "~/.config/yandex-cloud/key.json"

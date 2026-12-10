@@ -1,29 +1,45 @@
-resource "vkcs_networking_secgroup" "k8s" {
-  name        = "k8s-nodes"
-  description = "SSH, Kubernetes API, NodePort и трафик между нодами"
-  sdn         = "sprut"
-}
+resource "yandex_vpc_security_group" "k8s" {
+  name       = "itmo-iac-k8s"
+  network_id = data.yandex_vpc_network.default.id
 
-locals {
-  tcp_ports = {
-    ssh      = [22, 22]
-    kube_api = [6443, 6443]
-    nodeport = [30000, 32767]
+  ingress {
+    description    = "SSH"
+    protocol       = "TCP"
+    port           = 22
+    v4_cidr_blocks = ["0.0.0.0/0"]
   }
-}
 
-resource "vkcs_networking_secgroup_rule" "tcp" {
-  for_each          = local.tcp_ports
-  direction         = "ingress"
-  protocol          = "tcp"
-  port_range_min    = each.value[0]
-  port_range_max    = each.value[1]
-  security_group_id = vkcs_networking_secgroup.k8s.id
-}
+  ingress {
+    description    = "Kubernetes API"
+    protocol       = "TCP"
+    port           = 6443
+    v4_cidr_blocks = ["0.0.0.0/0"]
+  }
 
-# Ноды кластера видят друг друга по всем портам
-resource "vkcs_networking_secgroup_rule" "internal" {
-  direction         = "ingress"
-  remote_group_id   = vkcs_networking_secgroup.k8s.id
-  security_group_id = vkcs_networking_secgroup.k8s.id
+  ingress {
+    description    = "Лаба 1 (frontend)"
+    protocol       = "TCP"
+    from_port      = 8081
+    to_port        = 8081
+    v4_cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  ingress {
+    description    = "NodePort"
+    protocol       = "TCP"
+    from_port      = 30000
+    to_port        = 32767
+    v4_cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  ingress {
+    description       = "Трафик между нодами"
+    protocol          = "ANY"
+    predefined_target = "self_security_group"
+  }
+
+  egress {
+    protocol       = "ANY"
+    v4_cidr_blocks = ["0.0.0.0/0"]
+  }
 }
