@@ -55,3 +55,9 @@ variable "users" {
   type        = list(string)
   default     = ["developer", "admin"]
 }
+
+variable "removed_users" {
+  description = "Пользователи, которых Ansible удаляет со всех нод"
+  type        = list(string)
+  default     = []
+}

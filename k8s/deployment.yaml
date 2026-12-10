@@ -16,11 +16,11 @@ spec:
     spec:
       containers:
         - name: iac-hello
-          image: iac-hello:APP_VERSION
+          image: iac-hello:__VERSION__
           imagePullPolicy: Never # образ собирается Ansible на каждой ноде
           env:
             - name: APP_VERSION
-              value: "APP_VERSION"
+              value: "__VERSION__"
           ports:
             - containerPort: 8080
           readinessProbe:

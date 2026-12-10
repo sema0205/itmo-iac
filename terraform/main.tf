@@ -54,7 +54,8 @@ resource "local_file" "inventory" {
       ip    = vm.network_interface[0].nat_ip_address
       group = local.nodes[name]
     } }
-    users = var.users
+    users         = var.users
+    removed_users = var.removed_users
   })
 }
 

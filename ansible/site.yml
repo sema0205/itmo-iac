@@ -10,7 +10,7 @@
 
     - name: Install base packages and Docker
       ansible.builtin.apt:
-        name: [docker.io, apt-transport-https, ca-certificates, curl, gpg]
+        name: [docker.io, conntrack, socat, apt-transport-https, ca-certificates, curl, gpg]
         state: present
 
     - name: Docker daemon config (systemd cgroups, зеркало Docker Hub)
@@ -33,9 +33,10 @@
 
     - name: Enable cri-dockerd
       ansible.builtin.systemd:
-        name: cri-docker.socket
+        name: "{{ item }}"
         state: started
         enabled: true
+      loop: [cri-docker.socket, cri-docker.service]
 
     - name: Disable swap
       ansible.builtin.command: swapoff -a
@@ -181,7 +182,7 @@
   tasks:
     - name: Apply Deployment and Service
       ansible.builtin.shell: |
-        sed "s/APP_VERSION/{{ app_version }}/g" | kubectl apply -f -
+        sed "s/__VERSION__/{{ app_version }}/g" | kubectl apply -f -
       args:
         stdin: "{{ lookup('file', playbook_dir + '/../k8s/deployment.yaml') }}"
       environment:

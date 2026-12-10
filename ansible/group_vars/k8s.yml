@@ -1,5 +1,5 @@
 k8s_version: "1.31"
 pod_cidr: "10.244.0.0/16"
 cri_socket: "unix:///var/run/cri-dockerd.sock"
-cri_dockerd_version: "0.3.15"
+cri_dockerd_version: "0.4.11"
 app_version: "1.0"

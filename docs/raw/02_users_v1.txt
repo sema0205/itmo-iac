@@ -1,0 +1,44 @@
+$ ssh ubuntu@153.51.189.81   # iac-k8s-cp
+--- developer: id
+uid=1001(developer) gid=1001(developer) groups=1001(developer),121(docker)
+--- developer: docker ps (без sudo)
+k8s_coredns_coredns-7c65d6cfc9-7tpn2_kube-system_1c6bbe3d-162a-4449-9dfb-6885ea0c8391_0
+k8s_coredns_coredns-7c65d6cfc9-t5sbg_kube-system_a826636c-be45-4568-bc04-f90d1fdfd90b_0
+k8s_POD_coredns-7c65d6cfc9-7tpn2_kube-system_1c6bbe3d-162a-4449-9dfb-6885ea0c8391_0
+--- developer: kubectl get nodes (без sudo)
+NAME               STATUS   ROLES           AGE     VERSION
+iac-k8s-cp         Ready    control-plane   3m13s   v1.31.14
+iac-k8s-worker-1   Ready    <none>          2m52s   v1.31.14
+--- admin: id
+uid=1002(admin) gid=100(users) groups=100(users),121(docker)
+--- admin: docker ps (без sudo)
+k8s_coredns_coredns-7c65d6cfc9-7tpn2_kube-system_1c6bbe3d-162a-4449-9dfb-6885ea0c8391_0
+k8s_coredns_coredns-7c65d6cfc9-t5sbg_kube-system_a826636c-be45-4568-bc04-f90d1fdfd90b_0
+k8s_POD_coredns-7c65d6cfc9-7tpn2_kube-system_1c6bbe3d-162a-4449-9dfb-6885ea0c8391_0
+--- admin: kubectl get nodes (без sudo)
+NAME               STATUS   ROLES           AGE     VERSION
+iac-k8s-cp         Ready    control-plane   3m13s   v1.31.14
+iac-k8s-worker-1   Ready    <none>          2m52s   v1.31.14
+
+$ ssh ubuntu@153.51.187.190   # iac-k8s-worker-1
+--- developer: id
+uid=1001(developer) gid=1001(developer) groups=1001(developer),121(docker)
+--- developer: docker ps (без sudo)
+k8s_iac-hello_iac-hello-78d89c7b86-q5l6h_default_ae6dc7cc-791f-414b-8e5d-423c942fcc34_0
+k8s_iac-hello_iac-hello-78d89c7b86-nwbl5_default_aa4c333c-7d0d-4fae-bdbb-1c3c862c02ab_0
+k8s_POD_iac-hello-78d89c7b86-q5l6h_default_ae6dc7cc-791f-414b-8e5d-423c942fcc34_0
+--- developer: kubectl get nodes (без sudo)
+NAME               STATUS   ROLES           AGE     VERSION
+iac-k8s-cp         Ready    control-plane   3m15s   v1.31.14
+iac-k8s-worker-1   Ready    <none>          2m54s   v1.31.14
+--- admin: id
+uid=1002(admin) gid=100(users) groups=100(users),121(docker)
+--- admin: docker ps (без sudo)
+k8s_iac-hello_iac-hello-78d89c7b86-q5l6h_default_ae6dc7cc-791f-414b-8e5d-423c942fcc34_0
+k8s_iac-hello_iac-hello-78d89c7b86-nwbl5_default_aa4c333c-7d0d-4fae-bdbb-1c3c862c02ab_0
+k8s_POD_iac-hello-78d89c7b86-q5l6h_default_ae6dc7cc-791f-414b-8e5d-423c942fcc34_0
+--- admin: kubectl get nodes (без sudo)
+NAME               STATUS   ROLES           AGE     VERSION
+iac-k8s-cp         Ready    control-plane   3m15s   v1.31.14
+iac-k8s-worker-1   Ready    <none>          2m54s   v1.31.14
+

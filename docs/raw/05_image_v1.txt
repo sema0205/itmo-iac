@@ -1,0 +1,4 @@
+$ docker images iac-hello
+IMAGE           ID             DISK USAGE   CONTENT SIZE   EXTRA
+iac-hello:1.0   1662bbab7b5b       23.5MB         7.79MB   U    
+WARNING: This output is designed for human readability. For machine-readable output, please use --format.
