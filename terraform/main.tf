@@ -36,10 +36,12 @@ resource "yandex_compute_instance" "node" {
     security_group_ids = [yandex_vpc_security_group.k8s.id]
   }
 
-  # Прерываемые ВМ в несколько раз дешевле, для учебного стенда хватает
   scheduling_policy {
-    preemptible = true
+    preemptible = false
   }
+
+  # Смена ресурсов и scheduling_policy требует остановки ВМ
+  allow_stopping_for_update = true
 
   metadata = {
     ssh-keys = "ubuntu:${file(pathexpand(var.ssh_public_key))}"

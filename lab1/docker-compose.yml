@@ -1,5 +1,6 @@
 services:
   db:
+    restart: unless-stopped
     image: postgres:16-alpine
     environment:
       POSTGRES_USER: app
@@ -9,12 +10,14 @@ services:
       - pgdata:/var/lib/postgresql/data
 
   backend:
+    restart: unless-stopped
     build: ./backend
     environment:
       DATABASE_URL: postgres://app:app@db:5432/app?sslmode=disable
     depends_on: [db]
 
   frontend:
+    restart: unless-stopped
     build: ./frontend
     ports:
       - "8081:80"
