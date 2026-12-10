@@ -42,8 +42,15 @@
       ansible.builtin.command: swapoff -a
       changed_when: false
 
+    - name: Load br_netfilter on boot
+      ansible.builtin.copy:
+        dest: /etc/modules-load.d/k8s.conf
+        content: |
+          overlay
+          br_netfilter
+
     - name: Load br_netfilter
-      ansible.builtin.shell: modprobe overlay && modprobe br_netfilter
+      ansible.builtin.shell: modprobe overlay && modprobe br_netfilter && sysctl --system
       changed_when: false
 
     - name: Sysctl for Kubernetes networking
