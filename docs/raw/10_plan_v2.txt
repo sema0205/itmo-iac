@@ -1,0 +1,29 @@
+$ git diff v1.0 -- terraform ansible/group_vars
+@@ -2,4 +2,4 @@ k8s_version: "1.31"
+-app_version: "1.0"
++app_version: "2.0"
+@@ -23,13 +23,13 @@ variable "cores" {
+-  default     = 4
++  default     = 6
+-  default     = 50
++  default     = 100
+@@ -53,11 +53,11 @@ variable "ssh_public_key" {
+-  default     = ["developer", "admin"]
++  default     = ["admin", "tester"]
+-  default     = []
++  default     = ["developer"]
+
+$ terraform plan
+  ~ update in-place
+  # local_file.inventory must be replaced
+      ~ content              = <<-EOT # forces replacement
+            # Сгенерировано Terraform, руками не править
+  # yandex_compute_instance.node["iac-k8s-cp"] will be updated in-place
+  ~ resource "yandex_compute_instance" "node" {
+      ~ resources {
+          ~ core_fraction = 50 -> 100
+          ~ memory        = 4 -> 6
+  # yandex_compute_instance.node["iac-k8s-worker-1"] will be updated in-place
+  ~ resource "yandex_compute_instance" "node" {
+      ~ resources {
+          ~ core_fraction = 50 -> 100

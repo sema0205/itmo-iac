@@ -23,13 +23,13 @@ variable "cores" {
 variable "memory" {
   description = "RAM на ноду, ГБ"
   type        = number
-  default     = 4
+  default     = 6
 }
 
 variable "core_fraction" {
   description = "Гарантированная доля vCPU, %"
   type        = number
-  default     = 50
+  default     = 100
 }
 
 variable "disk_size" {
@@ -53,11 +53,11 @@ variable "ssh_public_key" {
 variable "users" {
   description = "Пользователи, которых Ansible создаёт на всех нодах"
   type        = list(string)
-  default     = ["developer", "admin"]
+  default     = ["admin", "tester"]
 }
 
 variable "removed_users" {
   description = "Пользователи, которых Ansible удаляет со всех нод"
   type        = list(string)
-  default     = []
+  default     = ["developer"]
 }
