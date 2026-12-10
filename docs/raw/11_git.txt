@@ -1,0 +1,14 @@
+$ git log --oneline --decorate
+46158fd (HEAD -> main, tag: v2.0, origin/main) feat: v2 infrastructure (6 GB RAM, 100% vCPU, users admin+tester, developer removed)
+bab2315 (tag: v1.0) docs: v1 screenshots
+471c32b fix: deployment version placeholder, cri-dockerd 0.4.11, v2 users variable
+6d18db7 feat: move infrastructure to Yandex Cloud
+e4ecef2 feat: terraform, ansible, k8s manifests, app and lab 1
+
+$ git tag
+v1.0
+v2.0
+
+$ git ls-remote --tags origin
+bab231585c5502ac7f0e125e0e28045ac365873a	refs/tags/v1.0
+46158fdaf9f5fac0836d3344b1834d1e9de09d7f	refs/tags/v2.0

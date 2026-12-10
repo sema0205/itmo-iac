@@ -1,0 +1,24 @@
+$ kubectl get nodes -o wide
+NAME               STATUS   ROLES           AGE     VERSION    INTERNAL-IP   EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION       CONTAINER-RUNTIME
+iac-k8s-cp         Ready    control-plane   3m13s   v1.31.14   10.140.0.11   <none>        Ubuntu 22.04.5 LTS   5.15.0-204-generic   docker://29.1.3
+iac-k8s-worker-1   Ready    <none>          2m56s   v1.31.14   10.140.0.28   <none>        Ubuntu 22.04.5 LTS   5.15.0-204-generic   docker://29.1.3
+
+$ kubectl get nodes (runtime)
+NAME               RUNTIME           KUBELET    CPU   MEMORY
+iac-k8s-cp         docker://29.1.3   v1.31.14   2     6062932Ki
+iac-k8s-worker-1   docker://29.1.3   v1.31.14   2     6062932Ki
+
+$ kubectl get pods -A
+NAMESPACE      NAME                                 READY   STATUS    RESTARTS   AGE
+default        iac-hello-6bdc59fcdd-8gp2p           1/1     Running   0          93s
+default        iac-hello-6bdc59fcdd-q5z9p           1/1     Running   0          93s
+kube-flannel   kube-flannel-ds-lxjjd                1/1     Running   0          2m58s
+kube-flannel   kube-flannel-ds-rdpw5                1/1     Running   0          3m7s
+kube-system    coredns-7c65d6cfc9-rrk5v             1/1     Running   0          3m7s
+kube-system    coredns-7c65d6cfc9-v646l             1/1     Running   0          3m7s
+kube-system    etcd-iac-k8s-cp                      1/1     Running   0          3m11s
+kube-system    kube-apiserver-iac-k8s-cp            1/1     Running   0          3m11s
+kube-system    kube-controller-manager-iac-k8s-cp   1/1     Running   0          3m11s
+kube-system    kube-proxy-898gn                     1/1     Running   0          2m58s
+kube-system    kube-proxy-q5559                     1/1     Running   0          3m7s
+kube-system    kube-scheduler-iac-k8s-cp            1/1     Running   0          3m11s

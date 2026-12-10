@@ -1,0 +1,23 @@
+$ terraform output
+nodes = {
+  "iac-k8s-cp" = "153.51.181.90"
+  "iac-k8s-worker-1" = "153.51.180.162"
+}
+
+$ terraform state list
+data.yandex_compute_image.ubuntu
+data.yandex_vpc_network.default
+local_file.inventory
+yandex_compute_instance.node["iac-k8s-cp"]
+yandex_compute_instance.node["iac-k8s-worker-1"]
+yandex_vpc_security_group.k8s
+yandex_vpc_subnet.iac
+
+$ yc: ресурсы ВМ (из state)
+    name                      = "iac-k8s-cp"
+    platform_id               = "standard-v3"
+            name        = null
+        nat_ip_address     = "153.51.181.90"
+        core_fraction = 100
+        cores         = 2
+        memory        = 6

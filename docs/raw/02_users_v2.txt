@@ -1,0 +1,48 @@
+$ ssh ubuntu@153.51.181.90   # iac-k8s-cp
+--- admin: id
+uid=1001(admin) gid=100(users) groups=100(users),121(docker)
+--- admin: docker ps (без sudo)
+k8s_coredns_coredns-7c65d6cfc9-v646l_kube-system_23420bd1-e811-4430-9208-f55d2cc55777_0
+k8s_coredns_coredns-7c65d6cfc9-rrk5v_kube-system_de815c43-7a55-4022-99c8-0aebc22e7fa2_0
+k8s_POD_coredns-7c65d6cfc9-v646l_kube-system_23420bd1-e811-4430-9208-f55d2cc55777_0
+--- admin: kubectl get nodes (без sudo)
+NAME               STATUS   ROLES           AGE     VERSION
+iac-k8s-cp         Ready    control-plane   3m9s    v1.31.14
+iac-k8s-worker-1   Ready    <none>          2m52s   v1.31.14
+--- tester: id
+uid=1002(tester) gid=1002(tester) groups=1002(tester),121(docker)
+--- tester: docker ps (без sudo)
+k8s_coredns_coredns-7c65d6cfc9-v646l_kube-system_23420bd1-e811-4430-9208-f55d2cc55777_0
+k8s_coredns_coredns-7c65d6cfc9-rrk5v_kube-system_de815c43-7a55-4022-99c8-0aebc22e7fa2_0
+k8s_POD_coredns-7c65d6cfc9-v646l_kube-system_23420bd1-e811-4430-9208-f55d2cc55777_0
+--- tester: kubectl get nodes (без sudo)
+NAME               STATUS   ROLES           AGE     VERSION
+iac-k8s-cp         Ready    control-plane   3m10s   v1.31.14
+iac-k8s-worker-1   Ready    <none>          2m53s   v1.31.14
+
+$ ssh ubuntu@153.51.180.162   # iac-k8s-worker-1
+--- admin: id
+uid=1001(admin) gid=100(users) groups=100(users),121(docker)
+--- admin: docker ps (без sudo)
+lab1-frontend-1
+lab1-backend-1
+lab1-db-1
+--- admin: kubectl get nodes (без sudo)
+NAME               STATUS   ROLES           AGE     VERSION
+iac-k8s-cp         Ready    control-plane   3m12s   v1.31.14
+iac-k8s-worker-1   Ready    <none>          2m55s   v1.31.14
+--- tester: id
+uid=1002(tester) gid=1002(tester) groups=1002(tester),121(docker)
+--- tester: docker ps (без sudo)
+lab1-frontend-1
+lab1-backend-1
+lab1-db-1
+--- tester: kubectl get nodes (без sudo)
+NAME               STATUS   ROLES           AGE     VERSION
+iac-k8s-cp         Ready    control-plane   3m12s   v1.31.14
+iac-k8s-worker-1   Ready    <none>          2m55s   v1.31.14
+
+$ ssh ubuntu@153.51.181.90 id developer
+id: ‘developer’: no such user
+$ ssh ubuntu@153.51.180.162 id developer
+id: ‘developer’: no such user
