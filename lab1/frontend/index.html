@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Lab 1</title>
+<style>
+  :root { color-scheme: dark; }
+  body { background: #121211; color: #e8e6e3; font: 18px system-ui, sans-serif; display: grid; place-items: center; height: 100vh; margin: 0; }
+  b { color: #7cc4ff; font-size: 48px; }
+</style>
+</head>
+<body>
+<div>Посещений: <b id="n">…</b></div>
+<script>
+fetch('/api/visit').then(r => r.json()).then(d => { document.getElementById('n').textContent = d.visits; });
+</script>
+</body>
+</html>

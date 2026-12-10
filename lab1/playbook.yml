@@ -1,0 +1,43 @@
+# Лаба 1: Docker и Docker Compose на сервер через Ansible,
+# затем код приложения из git и запуск контейнеров
+- name: Lab 1
+  hosts: "{{ target | default('workers') }}"
+  become: true
+  vars:
+    repo: "{{ lab1_repo }}"
+  tasks:
+    - name: Install Docker, Docker Compose and git
+      ansible.builtin.apt:
+        name: [docker.io, docker-compose-v2, git]
+        update_cache: true
+
+    - name: Docker Hub mirror (registry-1.docker.io недоступен из РФ)
+      ansible.builtin.copy:
+        dest: /etc/docker/daemon.json
+        content: '{"exec-opts": ["native.cgroupdriver=systemd"], "registry-mirrors": ["https://dockerhub.timeweb.cloud"]}'
+      register: docker_conf
+
+    - name: Restart Docker after config change
+      ansible.builtin.systemd:
+        name: docker
+        state: restarted
+      when: docker_conf.changed
+
+    - name: Docker is running
+      ansible.builtin.systemd:
+        name: docker
+        state: started
+        enabled: true
+
+    - name: Get the app from git
+      ansible.builtin.git:
+        repo: "{{ repo }}"
+        dest: /opt/lab1-src
+        version: main
+        force: true
+
+    - name: Start containers
+      ansible.builtin.command: docker compose up -d --build
+      args:
+        chdir: /opt/lab1-src/lab1
+      changed_when: true

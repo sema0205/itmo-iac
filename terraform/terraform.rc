@@ -1,0 +1,10 @@
+# registry.terraform.io недоступен из РФ, провайдеры берём с зеркала
+provider_installation {
+  network_mirror {
+    url     = "https://terraform-mirror.yandexcloud.net/"
+    include = ["registry.terraform.io/*/*"]
+  }
+  direct {
+    exclude = ["registry.terraform.io/*/*"]
+  }
+}

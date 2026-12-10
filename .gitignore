@@ -1,0 +1,6 @@
+.terraform/
+*.tfstate
+*.tfstate.*
+ansible/kubeconfig
+*.retry
+.env
